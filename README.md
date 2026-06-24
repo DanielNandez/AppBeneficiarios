@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# App Beneficiarios
 
-## Getting Started
+Aplicación web CRUD desarrollada con Next.js y MySQL en Railway, siguiendo el patrón MVC.
 
-First, run the development server:
+## Requisitos
+- Node.js instalado (versión LTS recomendada)
+- Credenciales de conexión a Railway
 
-```bash
+## Instalación
+
+### 1. Clonar el repositorio
+git clone https://github.com/DanielNandez/AppBeneficiarios.git
+cd AppBeneficiarios
+
+### 2. Instalar dependencias
+npm install
+
+### 3. Crear el archivo .env.local
+Crear un archivo llamado .env.local en la raíz del proyecto con el siguiente contenido:
+DATABASE_URL="mysql://root:PASSWORD@kodama.proxy.rlwy.net:25334/railway"
+Nota: Solicitar la contraseña al administrador del proyecto.
+
+### 4. Correr el proyecto
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Abrir en el navegador
+http://localhost:3000/localidades
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Vistas disponibles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### CRUD completo
+- /localidades → Gestión de localidades
+- /sexo → Gestión de sexo
+- /edad → Gestión de edad
 
-## Learn More
+### Consultas
+- /convocatoria → Consulta de convocatorias
+- /institucion → Consulta de instituciones
+- /sisben → Consulta de sisben
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura del proyecto
+app/
+├── api/          → Controladores
+├── localidades/  → Vista CRUD localidades
+├── sexo/         → Vista CRUD sexo
+├── edad/         → Vista CRUD edad
+├── convocatoria/ → Vista consulta
+├── institucion/  → Vista consulta
+└── sisben/       → Vista consulta
+db/
+└── conection.js  → Conexión a Railway
+models/           → Modelos (lógica SQL)
+.env.local        → Variables de entorno (no se sube a GitHub)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tecnologías
+- Next.js 16
+- MySQL2
+- Railway (base de datos en la nube)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Conexión a DBeaver
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Datos de conexión
+- Host: 
+- Port: 
+- Username: 
+- Password: 
+- Database: 
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Pasos para conectar
+1. Abrir DBeaver
+2. Clic en Nueva Conexión (icono de enchufe)
+3. Seleccionar MySQL
+4. Ingresar los datos de conexión de arriba
+5. Clic en Test Connection para verificar
+6. Clic en Finish
+
+### Ejecutar script SQL
+1. Clic derecho sobre la base de datos en el panel izquierdo
+2. Seleccionar SQL Editor → Open SQL Script
+3. Pegar el script SQL
+4. Seleccionar todo con Ctrl + A
+5. Ejecutar con Alt + X
+6. Refrescar la base de datos con F5
+
+### Notas importantes
+- Usar siempre la URL pública de Railway, no la interna
+- Hacer F5 o Refresh después de ejecutar para ver los cambios
+- Si la conexión falla, verificar en Railway que el puerto no haya cambiado
+- Hacer backup antes de modificar datos: clic derecho sobre la BD → Tools → Dump Database
+
