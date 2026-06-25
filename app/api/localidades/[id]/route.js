@@ -1,22 +1,24 @@
-// app/api/localidades/route.js
+// app/api/localidades/[id]/route.js
 import { NextResponse } from 'next/server';
-import LocalidadModel from '../../../models/localidadModel';
+import LocalidadModel from '../../../../models/localidadModel';
 
-export async function GET() {
+export async function PUT(request, { params }) {
   try {
-    const localidades = await LocalidadModel.getAll();
-    return NextResponse.json(localidades);
+    const { id } = await params;
+    const { NOMBRE_LOCALIDAD } = await request.json();
+    await LocalidadModel.update(id, NOMBRE_LOCALIDAD);
+    return NextResponse.json({ message: 'Actualizado con éxito' }, { status: 200 });
   } catch (error) {
-    return NextResponse.json({ error: 'Error al obtener localidades' }, { status: 500 });
+    return NextResponse.json({ error: 'Error al actualizar' }, { status: 500 });
   }
 }
 
-export async function POST(request) {
+export async function DELETE(request, { params }) {
   try {
-    const { Cod_localidad, Localidad } = await request.json();
-    await LocalidadModel.create(Cod_localidad, Localidad);
-    return NextResponse.json({ message: 'Localidad creada con éxito' }, { status: 201 });
+    const { id } = await params;
+    await LocalidadModel.delete(id);
+    return NextResponse.json({ message: 'Eliminado con éxito' }, { status: 200 });
   } catch (error) {
-    return NextResponse.json({ error: 'Error al crear localidad' }, { status: 500 });
+    return NextResponse.json({ error: 'Error al eliminar' }, { status: 500 });
   }
 }
