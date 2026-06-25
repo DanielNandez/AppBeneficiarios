@@ -89,3 +89,29 @@ models/           → Modelos (lógica SQL)
 - Si la conexión falla, verificar en Railway que el puerto no haya cambiado
 - Hacer backup antes de modificar datos: clic derecho sobre la BD → Tools → Dump Database
 
+### evidencias
+
+VENTANA INICIO
+
+## Evidencias
+
+### Página Principal
+![Página Principal](evidencias/1.png)
+
+### Localidades
+![Localidades](evidencias/2.png)
+
+### Sexo
+![Sexo](evidencias/3.png)
+
+### Edad
+![Edad](evidencias/4.png)
+
+### Convocatoria
+![Convocatoria](evidencias/5.png)
+
+### Institución
+![Institución](evidencias/6.png)
+
+### Sisben
+![Sisben](evidencias/7.png)
